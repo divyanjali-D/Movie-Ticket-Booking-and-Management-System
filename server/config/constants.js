@@ -130,7 +130,7 @@ const MOVIE_LANGUAGES = {
 const SCREEN_TYPES = {
   STANDARD: 'Standard',
   IMAX: 'IMAX',
-  3D: '3D',
+  THREE_D: '3D',
   DOLBY: 'Dolby'
 };
 

@@ -10,6 +10,11 @@ const express = require('express');
 const cors = require('cors');
 const { connectDB } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const movieRoutes = require('./routes/movieRoutes');
+const theatreRoutes = require('./routes/theatreRoutes');
+const screenRoutes = require('./routes/screenRoutes');
+const showRoutes = require('./routes/showRoutes');
+const bookingRoutes = require('./routes/bookingRoutes');
 const { errorHandler, notFound } = require('./middlewares/errorHandler');
 
 // Initialize Express application
@@ -78,6 +83,36 @@ app.get('/api/health', (req, res) => {
  * Base URL: /api/auth
  */
 app.use('/api/auth', authRoutes);
+
+/**
+ * Admin Movie Routes
+ * Base URL: /api/admin/movies
+ */
+app.use('/api/admin/movies', movieRoutes);
+
+/**
+ * Admin Theatre Routes
+ * Base URL: /api/admin/theatres
+ */
+app.use('/api/admin/theatres', theatreRoutes);
+
+/**
+ * Admin Screen Routes
+ * Base URL: /api/admin/screens
+ */
+app.use('/api/admin/screens', screenRoutes);
+
+/**
+ * Admin Show Routes
+ * Base URL: /api/admin/shows
+ */
+app.use('/api/admin/shows', showRoutes);
+
+/**
+ * Booking Routes
+ * Base URL: /api
+ */
+app.use('/api', bookingRoutes);
 
 // ============================================
 // 404 HANDLER (Route Not Found)

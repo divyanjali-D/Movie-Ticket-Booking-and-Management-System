@@ -10,7 +10,8 @@ const connectDB = async () => {
     const mongoURI = process.env.MONGODB_URI;
 
     if (!mongoURI) {
-      throw new Error('MONGODB_URI is not defined in environment variables');
+      console.log('⚠️ MONGODB_URI not defined. Continuing without MongoDB for local demo mode.');
+      return null;
     }
 
     // Mongoose connection options
@@ -29,7 +30,8 @@ const connectDB = async () => {
     return connection;
   } catch (error) {
     console.error(`❌ MongoDB Connection Error: ${error.message}`);
-    process.exit(1); // Exit process if connection fails
+    console.log('⚠️ Continuing without a database connection for local demo mode.');
+    return null;
   }
 };
 
